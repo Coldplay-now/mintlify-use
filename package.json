@@ -1,0 +1,13 @@
+{
+  "name": "mintlify-learning-lab",
+  "private": true,
+  "scripts": {
+    "dev": "if [ -x /opt/homebrew/opt/node@22/bin/node ]; then PATH=\"/opt/homebrew/opt/node@22/bin:$PATH\" mintlify dev; elif [ -x /usr/local/opt/node@22/bin/node ]; then PATH=\"/usr/local/opt/node@22/bin:$PATH\" mintlify dev; else mintlify dev; fi"
+  },
+  "engines": {
+    "node": ">=20 <25"
+  },
+  "devDependencies": {
+    "mintlify": "^4.2.348"
+  }
+}

@@ -1,0 +1,75 @@
+---
+title: "实战 Checklist 与关系时序图"
+description: "Git、Mintlify、开发者、维护者、用户与 Cursor 的协作模型"
+---
+
+## 实战版 Checklist
+
+### 仓库边界
+
+- 官网仓库与文档仓库分离
+- 文档仓库仅放 `docs.json`、`.mdx`、文档资源
+- 官网始终保留 Docs 入口跳转到文档站
+
+### Git 协作
+
+- 主分支启用保护（禁止直推）
+- 所有文档变更走 PR
+- 至少 1 个审批后再合并
+- PR 中包含验证步骤和影响范围
+
+### Mintlify 质量控制
+
+- `docs.json` 页面引用必须存在
+- 命令示例可复制并可执行
+- 每个错误说明都包含修复命令
+- 定期清理失效链接与过期截图
+
+### 安全与合规
+
+- 禁止提交真实密钥
+- 禁止在截图和日志中暴露敏感信息
+- 统一用占位符（如 `sk-***`）
+
+## 关系图（静态）
+
+```mermaid
+graph TD
+    Dev[开发者] --> Cur[Cursor]
+    Dev --> Git[Git 文档仓库]
+    Cur --> Git
+    Maintainer[维护者] --> Git
+    Git --> Mint[Mintlify 构建部署]
+    Mint --> Site[文档站]
+    User[用户] --> Site
+    User --> Maintainer
+```
+
+## 时序图（动态）
+
+```mermaid
+sequenceDiagram
+    participant User as 用户
+    participant Dev as 开发者
+    participant Cursor as Cursor
+    participant Git as Git 仓库
+    participant Maintainer as 维护者
+    participant Mintlify as Mintlify
+    participant DocsSite as 文档站
+
+    Dev->>Cursor: 提出文档修改任务
+    Cursor->>Git: 提交变更到分支
+    Dev->>Git: 创建 PR
+    Maintainer->>Git: 审核并批准
+    Git->>Mintlify: 合并 main 后触发部署
+    Mintlify->>DocsSite: 发布新版本文档
+    User->>DocsSite: 访问并使用文档
+    User->>Maintainer: 反馈问题或建议
+    Maintainer->>Dev: 派发下一轮改进任务
+```
+
+## 推荐日常节奏
+
+1. 每周至少一次更新 FAQ 与排障页
+2. 每次发布后抽查 3 条关键路径命令
+3. 每月回顾导航结构和搜索命中效果

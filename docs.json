@@ -1,0 +1,43 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Mintlify Learning Lab",
+  "colors": {
+    "primary": "#0EA5E9",
+    "light": "#38BDF8",
+    "dark": "#0369A1"
+  },
+  "favicon": "/favicon.svg",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Learning",
+        "groups": [
+          {
+            "group": "Start",
+            "pages": [
+              "index",
+              "learning/getting-started"
+            ]
+          },
+          {
+            "group": "Practice",
+            "pages": [
+              "learning/components",
+              "learning/publishing",
+              "learning/checklist-relations"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Main docs repo",
+        "href": "https://github.com/Coldplay-now/docs"
+      }
+    ]
+  }
+}
